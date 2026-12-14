@@ -123,6 +123,21 @@ afterLoad(setupScrub);
 afterLoad(function(){
   var clips = document.querySelectorAll('.motion-tests video');
 
+  clips.forEach(function(clip){
+    var status = clip.parentElement.querySelector('.study-status');
+    function ready(){ status.hidden = true; }
+    clip.addEventListener('playing', ready);
+    clip.addEventListener('canplay', ready);
+    clip.addEventListener('waiting', function(){
+      if (!clip.paused && !clip.error) status.hidden = false;
+    });
+    clip.addEventListener('error', function(){
+      status.textContent = 'Не удалось загрузить видео';
+      status.hidden = false;
+    });
+    if (reduced || !('IntersectionObserver' in window)) ready();
+  });
+
   function load(clip){
     if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
   }
@@ -146,7 +161,10 @@ afterLoad(function(){
       load(clip);
       var play = clip.play();
       if (play && play.catch) play.catch(function(error){
-        if (error.name !== 'AbortError') clip.controls = true;
+        if (error.name === 'NotAllowedError'){
+          clip.controls = true;
+          clip.parentElement.querySelector('.study-status').hidden = true;
+        }
       });
     });
   }, { threshold: 0.15 });

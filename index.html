@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261214-2">
+<link rel="stylesheet" href="css/styles.css?v=20261214-3">
 <link rel="preload" as="video" href="assets/hero.mp4" type="video/mp4">
 <link rel="preload" as="image" href="assets/bg-tula.webp">
 </head>
@@ -66,18 +66,30 @@
 </section>
 
 <section class="motion-tests" aria-label="Видеозарисовки проекта">
-  <video width="540" height="960" muted loop playsinline preload="none"
+  <div class="study">
+    <video width="540" height="960" muted loop playsinline preload="none"
     data-src="assets/tests/test-1.mp4" poster="assets/tests/test-1.webp"
     aria-label="Видеозарисовка 1"></video>
-  <video width="540" height="960" muted loop playsinline preload="none"
+    <span class="study-status" role="status">Загрузка…</span>
+  </div>
+  <div class="study">
+    <video width="540" height="960" muted loop playsinline preload="none"
     data-src="assets/tests/test-2.mp4" poster="assets/tests/test-2.webp"
     aria-label="Видеозарисовка 2"></video>
-  <video width="540" height="960" muted loop playsinline preload="none"
+    <span class="study-status" role="status">Загрузка…</span>
+  </div>
+  <div class="study">
+    <video width="540" height="960" muted loop playsinline preload="none"
     data-src="assets/tests/test-3.mp4" poster="assets/tests/test-3.webp"
     aria-label="Видеозарисовка 3"></video>
-  <video width="540" height="960" muted loop playsinline preload="none"
+    <span class="study-status" role="status">Загрузка…</span>
+  </div>
+  <div class="study">
+    <video width="540" height="960" muted loop playsinline preload="none"
     data-src="assets/tests/test-4.mp4" poster="assets/tests/test-4.webp"
     aria-label="Видеозарисовка 4"></video>
+    <span class="study-status" role="status">Загрузка…</span>
+  </div>
 </section>
 
 <!-- ============ 2. CONTENTS ============ -->
@@ -1463,6 +1475,6 @@
   <div class="lb__cap" id="lbCap"></div>
 </div>
 
-<script src="js/main.js?v=20261214-2"></script>
+<script src="js/main.js?v=20261214-3"></script>
 </body>
 </html>

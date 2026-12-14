@@ -2263,3 +2263,27 @@ body.scrolling{--dim:.26}
 @media print {
   .motion-tests { display: none; }
 }
+
+@media screen {
+  .motion-tests { margin-top: 12px; }
+  .hero { padding-bottom: 68px; min-height: 90svh; }
+  .hero__hint { bottom: 8px; }
+  .hero__hint span { height: 26px; }
+  .study { position: relative; }
+  .study-status:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 58%);
+    color: var(--paper);
+    font: 12px var(--f-mono);
+    letter-spacing: .06em;
+    text-align: center;
+    pointer-events: none;
+  }
+}
+@media screen and (max-width: 900px) {
+  .hero { padding-bottom: calc(132px + env(safe-area-inset-bottom,0px)); }
+  .hero__hint { bottom: calc(58px + env(safe-area-inset-bottom,0px)); }
+}
