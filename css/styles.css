@@ -2238,3 +2238,28 @@ body.scrolling{--dim:.26}
   .credits .mt-s{margin-top:22px}
   .closing q{font-size:52px}
 }
+
+
+.motion-tests {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 36px);
+  width: min(94%, 1280px);
+  margin: clamp(20px, 4vw, 56px) auto;
+}
+
+.motion-tests video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+@media (max-width: 640px) {
+  .motion-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .motion-tests { display: none; }
+}

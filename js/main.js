@@ -120,6 +120,41 @@ function setupScrub(){
 }
 afterLoad(setupScrub);
 
+afterLoad(function(){
+  var clips = document.querySelectorAll('.motion-tests video');
+
+  function load(clip){
+    if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
+  }
+
+  if (reduced || !('IntersectionObserver' in window)){
+    clips.forEach(function(clip){
+      clip.controls = true;
+      load(clip);
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var clip = entry.target;
+      if (!entry.isIntersecting){
+        clip.pause();
+        return;
+      }
+
+      load(clip);
+      var play = clip.play();
+      if (play && play.catch) play.catch(function(error){
+        if (error.name !== 'AbortError') clip.controls = true;
+      });
+    });
+  }, { threshold: 0.15 });
+
+  clips.forEach(function(clip){ observer.observe(clip); });
+});
+
+
 /* Сводки у символов и промыслов. На тач-экранах наведения нет, поэтому там
    пункт раскрывается касанием; одновременно открыт только один, повторное
    касание закрывает, клик мимо — тоже. На мыши хватает :hover, вешать клик
