@@ -2288,12 +2288,13 @@ body.scrolling{--dim:.26}
   .hero__hint { bottom: calc(58px + env(safe-area-inset-bottom,0px)); }
 }
 
-/* Match the dark portfolio canvas without changing the print palette. */
+/* Apply the portfolio tint once, after video, masks and animated layers
+   have been composited. Screen against #0a0a0a maps black to #0a0a0a
+   and leaves white unchanged, even inside isolated stacking contexts. */
 @media screen {
-  :root { --ink: #0a0a0a; }
-  html, .study, .frame, .lb__stage { background-color: var(--ink); }
+  /* Screen(x, 10/255) = x * 245/255 + 10/255.
+     Filter the root so fixed navigation stays viewport-relative. */
+  html { filter: contrast(.924528302) brightness(1.039215686); }
+  .study, .frame, .lb__stage { background-color: var(--ink); }
   .motion-tests video { background: transparent; }
-  video, img:not([src$=".svg"]), .interlude .frames, .texstrip {
-    mix-blend-mode: screen;
-  }
 }
