@@ -7,9 +7,9 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/styles.css?v=20261214-3">
-<link rel="preload" as="video" href="assets/hero.mp4" type="video/mp4">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/bg-tula.webp">
 </head>
 <body>
@@ -36,7 +36,7 @@
            muted и playsinline обязательны — иначе iOS не даст запустить его скриптом.
            Запуск не через autoplay, а из main.js в момент появления обложки,
            чтобы кадр не отыграл, пока картинка ещё прозрачная. -->
-      <video class="render hero__vid" src="assets/hero.mp4" muted playsinline preload="auto"
+      <video class="render hero__vid" poster="assets/hero.jpg" src="assets/hero.mp4" muted playsinline preload="auto"
              aria-label="Штаб Гвардейского корпуса: в колоннаде огнём загорается слово «Тула», из искр выковываются наковальня и золотой молот, и проекция остывает до стальной синевы с самоварами по краям"></video>
       <!-- Заглушка ролика и печатная обложка: наковальня с именем города.
            Кадр не из ролика, поэтому он не обязан совпадать с его последним
@@ -628,70 +628,70 @@
 
       <div class="layers layers--cast">
         <div class="layer fb" style="--i:0">
-          <img class="layer__ico" src="assets/heroes/iskra.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/iskra.svg" alt="" aria-hidden="true">
           <div class="layer__k">I&nbsp;· Начало</div>
           <h3>Искра</h3>
           <p>С&nbsp;неё всё начинается: одна точка света в&nbsp;темноте, которая ещё ничего не&nbsp;умеет. Она начало истории, огня и&nbsp;искусства.</p>
           <a class="layer__go" href="#hero-iskra"><span class="vh">Искра&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:1">
-          <img class="layer__ico" src="assets/heroes/ogon.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/ogon.svg" alt="" aria-hidden="true">
           <div class="layer__k">II&nbsp;· Стихия</div>
           <h3>Огонь</h3>
           <p>Искра разжигает огонь&nbsp;— то, что станет основой для&nbsp;ремесла.</p>
           <a class="layer__go" href="#hero-ogon"><span class="vh">Огонь&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:2">
-          <img class="layer__ico" src="assets/heroes/bloha.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/bloha.svg" alt="" aria-hidden="true">
           <div class="layer__k">III&nbsp;· Метафора</div>
           <h3>Нимфозория</h3>
           <p>Механическая блоха&nbsp;— метафора неуправляемого огня, природы и&nbsp;технологий, которые нужно приручить.</p>
           <a class="layer__go" href="#hero-bloha"><span class="vh">Нимфозория&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:3">
-          <img class="layer__ico layer__ico--tall" src="assets/heroes/levsha.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico layer__ico--tall" src="assets/heroes/levsha.svg" alt="" aria-hidden="true">
           <div class="layer__k">IV&nbsp;· Мастер</div>
           <h3>Левша</h3>
           <p>Безликий образ мастера, который вызвался сразиться с&nbsp;Нимфозорией и&nbsp;приручить её.</p>
           <a class="layer__go" href="#hero-levsha"><span class="vh">Левша&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:4">
-          <img class="layer__ico" src="assets/heroes/molot.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/molot.svg" alt="" aria-hidden="true">
           <div class="layer__k">V&nbsp;· Инструмент</div>
           <h3>Молот</h3>
           <p>Волшебный инструмент, который помогает Левше приручить Нимфозорию&nbsp;— подковать блоху и&nbsp;освоить ремесло.</p>
           <a class="layer__go" href="#hero-molot"><span class="vh">Молот&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:5">
-          <img class="layer__ico" src="assets/heroes/samovar.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/samovar.svg" alt="" aria-hidden="true">
           <div class="layer__k">VI&nbsp;· Тепло</div>
           <h3>Самовар</h3>
           <p>Символ хранилища тепла: искра уходит внутрь и&nbsp;переносит традиции и&nbsp;отношения на&nbsp;годы вперёд.</p>
           <a class="layer__go" href="#hero-samovar"><span class="vh">Самовар&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:6">
-          <img class="layer__ico" src="assets/heroes/pryanik.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/pryanik.svg" alt="" aria-hidden="true">
           <div class="layer__k">VII&nbsp;· Вкус</div>
           <h3>Пряник</h3>
           <p>Печатный пряник: узор режется на&nbsp;доске зеркально и&nbsp;оттискивается в&nbsp;тесте&nbsp;— огонь становится вкусом.</p>
           <a class="layer__go" href="#hero-pryanik"><span class="vh">Пряник&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:7">
-          <img class="layer__ico" src="assets/heroes/igrushka.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/igrushka.svg" alt="" aria-hidden="true">
           <div class="layer__k">VIII&nbsp;· Оживление</div>
           <h3>Глиняные игрушки</h3>
           <p>Керамическая форма, которая, обжигаясь и&nbsp;застывая, сохраняет в&nbsp;себе образы прошлого.</p>
           <a class="layer__go" href="#hero-igrushka"><span class="vh">Глиняные игрушки&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:8">
-          <img class="layer__ico" src="assets/heroes/garmon.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico" src="assets/heroes/garmon.svg" alt="" aria-hidden="true">
           <div class="layer__k">IX&nbsp;· Голос</div>
           <h3>Гармонь</h3>
           <p>Тульская хромка: металл оружейников и&nbsp;меха самоварщиков сошлись в&nbsp;одном инструменте&nbsp;— огонь становится звуком.</p>
           <a class="layer__go" href="#hero-garmon"><span class="vh">Гармонь&nbsp;— разворот</span></a>
         </div>
         <div class="layer fb" style="--i:9">
-          <img class="layer__ico layer__ico--tall" src="assets/heroes/tolstoy.svg" alt="" aria-hidden="true">
+          <img loading="lazy" class="layer__ico layer__ico--tall" src="assets/heroes/tolstoy.svg" alt="" aria-hidden="true">
           <div class="layer__k">X&nbsp;· Слово</div>
           <h3>Толстой</h3>
           <p>Толстой замыкает путь: огонь, прошедший через ремесло, отделяется от&nbsp;материи и&nbsp;становится словом&nbsp;— универсальным метаискусством.</p>
@@ -1074,7 +1074,7 @@
            JPEG он переносит потоком как есть. Здесь разница в весе
            самой картинки всего 9 КБ, так что отдельного печатного дубля
            не нужно: один файл и на сайт, и в PDF. -->
-      <img src="assets/tex-building.jpg"
+      <img loading="lazy" src="assets/tex-building.jpg"
            alt="Фасад Штаба Гвардейского корпуса, разбитый по вертикали на девять фактур: уголь, сырая глина, кирпич, пряник, огонь, латунь, металл, обожжённая глина, небо">
     </figure>
   </div>
@@ -1475,6 +1475,6 @@
   <div class="lb__cap" id="lbCap"></div>
 </div>
 
-<script src="js/main.js?v=20261214-3"></script>
+<script src="js/main.js?v=20261215-1"></script>
 </body>
 </html>

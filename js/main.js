@@ -14,7 +14,14 @@ function afterLoad(init){
    иначе заголовок мелькает запасной гарнитурой и прыгает на Cormorant.
    Таймаут — страховка: если шрифты не пришли, показываем как есть. */
 (function(){
-  var go=function(){ doc.classList.add('fonts'); startHeroVideo(); };
+  var go=function(){
+    if(doc.classList.contains('fonts')) return;
+    doc.classList.add('fonts');
+    startHeroVideo();
+    if(window.parent !== window) requestAnimationFrame(function(){
+      window.parent.postMessage('tula-cover-ready','https://sashamind.com');
+    });
+  };
   if(document.fonts&&document.fonts.ready){
     document.fonts.ready.then(go);
     setTimeout(go,600);
@@ -922,8 +929,12 @@ function fillSlot(frame,names){
 }
 
 afterLoad(function(){
-  listDir().then(function(names){
-    document.querySelectorAll('.frame[data-slot]').forEach(function(f){ fillSlot(f,names); });
+  // The published storyboard has 16 JPEGs. Keep directory discovery for local edits.
+  var frames=document.querySelectorAll('.frame[data-slot]');
+  var published=Array.from(frames,function(f){return f.dataset.slot+'.jpg';});
+  var files=location.hostname==='sashamind.github.io' ? Promise.resolve(published) : listDir();
+  files.then(function(names){
+    frames.forEach(function(f){ fillSlot(f,names); });
   });
 });
 
