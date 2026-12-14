@@ -5,6 +5,11 @@ var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 var coarse=window.matchMedia('(pointer:coarse)').matches;
 var doc=document.documentElement;
 
+function afterLoad(init){
+  if(document.readyState==='complete') init();
+  else window.addEventListener('load',init,{once:true});
+}
+
 /* Обложка ждёт шрифты: пока они грузятся, её сборка стоит на паузе (см. CSS),
    иначе заголовок мелькает запасной гарнитурой и прыгает на Cormorant.
    Таймаут — страховка: если шрифты не пришли, показываем как есть. */
@@ -12,7 +17,7 @@ var doc=document.documentElement;
   var go=function(){ doc.classList.add('fonts'); startHeroVideo(); };
   if(document.fonts&&document.fonts.ready){
     document.fonts.ready.then(go);
-    setTimeout(go,2500);
+    setTimeout(go,600);
   } else go();
 })();
 
@@ -110,9 +115,10 @@ function setupScrub(){
   });
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
+  v.src=v.getAttribute('data-src');
   if(v.readyState>=1){ dur=v.duration||0; update(); }
 }
-setupScrub();
+afterLoad(setupScrub);
 
 /* Сводки у символов и промыслов. На тач-экранах наведения нет, поэтому там
    пункт раскрывается касанием; одновременно открыт только один, повторное
@@ -176,15 +182,17 @@ function findImg(dir,name,exts){
 }
 
 function fillSlots(sel, attr, dir, exts, cls, onFill){
-  var slots=[].slice.call(document.querySelectorAll(sel));
-  if(!slots.length) return;
-  slots.forEach(function(slot){
-    findImg(dir,slot.getAttribute(attr),exts).then(function(src){
-      if(!src) return;
-      var im=new Image(); im.src=src; im.alt='';
-      if(cls) im.className=cls;
-      slot.appendChild(im); slot.classList.add('is-filled');
-      if(onFill) onFill(slot);
+  afterLoad(function(){
+    var slots=[].slice.call(document.querySelectorAll(sel));
+    if(!slots.length) return;
+    slots.forEach(function(slot){
+      findImg(dir,slot.getAttribute(attr),exts).then(function(src){
+        if(!src) return;
+        var im=new Image(); im.src=src; im.alt='';
+        if(cls) im.className=cls;
+        slot.appendChild(im); slot.classList.add('is-filled');
+        if(onFill) onFill(slot);
+      });
     });
   });
 }
@@ -860,8 +868,10 @@ function fillSlot(frame,names){
   });
 }
 
-listDir().then(function(names){
-  document.querySelectorAll('.frame[data-slot]').forEach(function(f){ fillSlot(f,names); });
+afterLoad(function(){
+  listDir().then(function(names){
+    document.querySelectorAll('.frame[data-slot]').forEach(function(f){ fillSlot(f,names); });
+  });
 });
 
 /* ============ 7. Лайтбокс кадра ============ */

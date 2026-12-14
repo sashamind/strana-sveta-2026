@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261214-1">
 <link rel="preload" as="video" href="assets/hero.mp4" type="video/mp4">
 <link rel="preload" as="image" href="assets/bg-tula.webp">
 </head>
@@ -864,7 +864,7 @@
       <!-- Модель проматывается прокруткой: вниз — камера обходит фасад вперёд,
            вверх — назад. Ролик закодирован all-intra, каждый кадр ключевой,
            иначе перемотка назад пересчитывала бы группу кадров и дёргалась. -->
-      <video class="render setup__vid" src="assets/setup-building.mp4" muted playsinline preload="auto"
+      <video class="render setup__vid" data-src="assets/setup-building.mp4" poster="assets/setup-frame.webp" muted playsinline preload="auto"
              aria-label="Модель Штаба Гвардейского корпуса без текстур: камера обходит фасад"></video>
       <img class="render setup__still" src="assets/setup-frame.webp"
            alt="Базовый рендер фасада Штаба Гвардейского корпуса без текстур">
@@ -1448,6 +1448,6 @@
   <div class="lb__cap" id="lbCap"></div>
 </div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261214-1"></script>
 </body>
 </html>

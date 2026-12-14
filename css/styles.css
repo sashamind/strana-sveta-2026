@@ -178,11 +178,11 @@ html.fonts .hero__facts,html.fonts .hero__hint,html.fonts .hero h1{
 }
 
 .hero__stage img,.hero__stage video{animation:growIn 2s cubic-bezier(.16,.6,.22,1) .1s backwards,
-                          fadeIn 3.6s cubic-bezier(.35,0,.5,1) .1s backwards}
-.hero__embers{animation:fadeIn 1.4s ease-out 2.3s backwards}
-.hero__meta{animation:fadeIn .9s ease-out 2.7s backwards}
-.hero__facts{animation:fadeIn .9s ease-out 2.9s backwards}
-.hero__hint{animation:fadeIn .9s ease-out 3.2s backwards}
+                          fadeIn 1.15s cubic-bezier(.35,0,.5,1) .1s backwards}
+.hero__embers{animation:fadeIn 1.4s ease-out .65s backwards}
+.hero__meta{animation:fadeIn .65s ease-out .3s backwards}
+.hero__facts{animation:fadeIn .65s ease-out .42s backwards}
+.hero__hint{animation:fadeIn .65s ease-out .54s backwards}
 /* без z-index намеренно: он создавал контекст наложения и отключал
    mix-blend-mode у модели */
 .hero__inner{position:relative; text-align:center}
