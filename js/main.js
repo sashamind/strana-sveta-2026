@@ -938,6 +938,35 @@ afterLoad(function(){
   });
 });
 
+(function(){
+  var film=document.querySelector('.film');
+  var video=film.querySelector('video');
+  var play=film.querySelector('button');
+  var status=film.querySelector('[role=status]');
+  function failed(){
+    play.hidden=false;
+    play.textContent='Повторить';
+    status.textContent='Не удалось загрузить фильм';
+  }
+  play.addEventListener('click',function(){
+    play.hidden=true;
+    status.textContent='Загрузка…';
+    video.src=video.dataset.src;
+    video.controls=true;
+    video.focus();
+    var started=video.play();
+    if(started) started.catch(function(err){
+      if(err.name==='NotSupportedError') failed();
+      else status.textContent='';
+    });
+  });
+  video.addEventListener('error',failed);
+  video.addEventListener('playing',function(){ status.textContent=''; });
+  video.addEventListener('play',function(){
+    document.querySelectorAll('audio').forEach(function(audio){ audio.pause(); });
+  });
+})();
+
 /* ============ 7. Лайтбокс кадра ============ */
 
 var lb=document.getElementById('lb');

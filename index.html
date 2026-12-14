@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/styles.css?v=20261215-3">
+<link rel="stylesheet" href="css/styles.css?v=20261215-4">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/bg-tula.webp">
 </head>
@@ -1456,6 +1456,12 @@
     <!-- Финал — единственный слайд без шапки раздела, поэтому номер
          ставится отдельным элементом. Только для печати. -->
     <div class="pnum" aria-hidden="true"></div>
+    <div class="film">
+      <video playsinline preload="none" poster="assets/hero.jpg" data-src="assets/film.mp4"
+             aria-label="Тула — отражение Огня. Страна СВЕТА 2026"></video>
+      <button type="button" class="film__play">Смотреть фильм <span>02:44</span></button>
+      <span class="film__status" role="status"></span>
+    </div>
     <div class="credits fb">
       <div><b>Александр Миндрин</b></div>
       <div>Тула · 2026</div>
@@ -1475,6 +1481,6 @@
   <div class="lb__cap" id="lbCap"></div>
 </div>
 
-<script src="js/main.js?v=20261215-1"></script>
+<script src="js/main.js?v=20261215-4"></script>
 </body>
 </html>

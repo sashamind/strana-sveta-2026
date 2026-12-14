@@ -2298,3 +2298,20 @@ body.scrolling{--dim:.26}
   .study, .frame, .lb__stage { background-color: var(--ink); }
   .motion-tests video { background: transparent; }
 }
+
+.film { position:relative; margin:0 auto; max-width:1100px; }
+.film video { width:100%; aspect-ratio:16/9; }
+.film__play, .film__status {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  color:var(--gold); background:rgba(14,9,5,.9);
+  font:clamp(10px,1vw,13px) var(--f-mono); letter-spacing:.1em;
+  text-transform:uppercase; white-space:nowrap; padding:1.25em 1.6em;
+}
+.film__play { cursor:pointer; border:1px solid var(--brass); }
+.film__play::before { content:"▶"; margin-right:1em; }
+.film__play span { margin-left:1em; letter-spacing:0; }
+.film__play:hover,.film__play:focus-visible { background:var(--gold); color:var(--ink); }
+.film__status { pointer-events:none; }
+.film__status:empty { display:none; }
+.film__play:not([hidden]) + .film__status { top:78%; }
+@media print { .film { display:none; } }
