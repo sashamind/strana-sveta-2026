@@ -951,7 +951,10 @@ afterLoad(function(){
   play.addEventListener('click',function(){
     play.hidden=true;
     status.textContent='Загрузка…';
-    video.src=video.dataset.src;
+    var connection=navigator.connection;
+    var compact=window.matchMedia('(max-width: 768px)').matches ||
+      (connection && (connection.saveData || /^(slow-2g|2g|3g)$/.test(connection.effectiveType)));
+    video.src=compact ? video.dataset.mobile : video.dataset.src;
     video.controls=true;
     video.focus();
     var started=video.play();
